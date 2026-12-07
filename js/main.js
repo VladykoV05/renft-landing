@@ -6,17 +6,17 @@
   const THEME_KEY = 'renft-theme';
 
   const PRODUCTS = [
-    { id: 'samba', name: 'Samba OG', category: 'Originals', price: 12990, image: 'product-samba.png' },
-    { id: 'gazelle', name: 'Gazelle', category: 'Originals', price: 10990, image: 'product-gazelle.png' },
-    { id: 'stan-smith', name: 'Stan Smith', category: 'Originals', price: 9990, image: 'product-stan.png' },
-    { id: 'superstar', name: 'Superstar', category: 'Originals', price: 11490, image: 'product-superstar.png' },
-    { id: 'samba-cream', name: 'Samba OG · Cream', category: 'Originals', price: 15990, image: 'product-c1.png' },
-    { id: 'gazelle-grey', name: 'Gazelle · Grey', category: 'Originals', price: 13990, image: 'product-c2.png' },
-    { id: 'stan-green', name: 'Stan Smith · Green', category: 'Sport', price: 12490, image: 'product-c3.png' },
-    { id: 'superstar-black', name: 'Superstar · Black', category: 'Running', price: 11990, image: 'product-c4.png' }
+    { id: 'samba', name: 'Samba OG', category: 'Originals', price: 429, image: 'product-samba.png' },
+    { id: 'gazelle', name: 'Gazelle', category: 'Originals', price: 369, image: 'product-gazelle.png' },
+    { id: 'stan-smith', name: 'Stan Smith', category: 'Originals', price: 329, image: 'product-stan.png' },
+    { id: 'superstar', name: 'Superstar', category: 'Originals', price: 379, image: 'product-superstar.png' },
+    { id: 'samba-cream', name: 'Samba OG · Cream', category: 'Originals', price: 529, image: 'product-c1.png' },
+    { id: 'gazelle-grey', name: 'Gazelle · Grey', category: 'Originals', price: 459, image: 'product-c2.png' },
+    { id: 'stan-green', name: 'Stan Smith · Green', category: 'Sport', price: 409, image: 'product-c3.png' },
+    { id: 'superstar-black', name: 'Superstar · Black', category: 'Running', price: 399, image: 'product-c4.png' }
   ];
 
-  const formatPrice = (value) => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
+  const formatPrice = (value) => `${new Intl.NumberFormat('ru-RU').format(value)} Br`;
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
