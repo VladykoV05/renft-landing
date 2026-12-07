@@ -67,6 +67,61 @@
     </div>
   </main>
 
+  <div class="checkout-modal" data-checkout-modal hidden>
+    <div class="checkout-backdrop" data-checkout-close></div>
+    <div class="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="checkout-close" type="button" data-checkout-close aria-label="Закрыть оформление заказа">×</button>
+
+      <div data-checkout-form-view>
+        <span class="eyebrow">ШАГ 2 ИЗ 2</span>
+        <h2 id="checkout-title">Оформление заказа</h2>
+        <p class="checkout-lead">Проверьте пары и оставьте контакты — перезвоним и подтвердим детали.</p>
+
+        <div class="checkout-summary" data-checkout-summary></div>
+
+        <form class="checkout-form" data-checkout-form novalidate>
+          <div class="field">
+            <label for="co-name">Имя и фамилия</label>
+            <input id="co-name" name="name" type="text" autocomplete="name" placeholder="Иван Петров">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="co-phone">Телефон</label>
+            <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 000-00-00">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="co-address">Город и адрес доставки</label>
+            <input id="co-address" name="address" type="text" autocomplete="street-address" placeholder="Москва, ул. Тверская, 1">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+
+          <fieldset class="pay-options">
+            <legend>Оплата</legend>
+            <label><input type="radio" name="pay" value="card" checked> Картой онлайн</label>
+            <label><input type="radio" name="pay" value="cash"> При получении</label>
+          </fieldset>
+
+          <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px">Подтвердить заказ</button>
+          <p class="checkout-note">Учебный макет: оплата не списывается, заказ сохраняется только в браузере.</p>
+        </form>
+      </div>
+
+      <div class="checkout-success" data-checkout-success hidden>
+        <div class="checkout-check" aria-hidden="true">✓</div>
+        <h2>Заказ оформлен</h2>
+        <p class="checkout-lead">Спасибо! Мы перезвоним в течение 15 минут и подтвердим доставку.</p>
+        <div class="checkout-order">
+          <div class="checkout-line"><span>Номер заказа</span><strong data-order-id>—</strong></div>
+          <div class="checkout-line"><span>Сумма</span><strong data-order-total>—</strong></div>
+          <div class="checkout-line"><span>Доставка</span><strong>1–2 дня</strong></div>
+        </div>
+        <a class="btn btn-primary btn-block" href="catalog.html">Вернуться в каталог</a>
+        <a class="btn btn-ghost btn-block" href="index.html" style="margin-top:10px">На главную</a>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">

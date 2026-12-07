@@ -209,6 +209,19 @@
     const summary = $('[data-cart-summary]');
     const empty = $('[data-cart-empty]');
     const totalEls = $$('[data-cart-total]');
+    const modal = $('[data-checkout-modal]');
+    const form = $('[data-checkout-form]');
+    const formView = $('[data-checkout-form-view]');
+    const successView = $('[data-checkout-success]');
+    let lastFocus = null;
+    let lastTotal = 0;
+
+    function currentLines() {
+      return readCart().map((entry) => {
+        const product = PRODUCTS.find((item) => item.id === entry.id);
+        return product ? { ...entry, product } : null;
+      }).filter(Boolean);
+    }
 
     function render() {
       const cart = readCart();
@@ -221,11 +234,7 @@
       }
       if (empty) empty.hidden = true;
       if (summary) summary.hidden = false;
-      const lines = cart.map((entry) => {
-        const product = PRODUCTS.find((item) => item.id === entry.id);
-        if (!product) return null;
-        return { ...entry, product };
-      }).filter(Boolean);
+      const lines = currentLines();
       list.innerHTML = lines.map(({ product, qty }) => `
         <article class="cart-item" data-id="${product.id}">
           <img src="assets/images/${product.image}" alt="${product.name}">
@@ -255,11 +264,108 @@
       if (qtyButton) { changeQty(id, Number(qtyButton.dataset.qty)); render(); }
       if (event.target.closest('[data-remove]')) { removeFromCart(id); render(); }
     });
-    $('[data-checkout]')?.addEventListener('click', () => {
-      toast('Заказ оформлен. Спасибо!');
-      writeCart([]);
-      render();
-    });
+
+    function clearCheckoutErrors() {
+      $$('.field', form).forEach((field) => field.classList.remove('error'));
+      $$('.field-error', form).forEach((el) => { el.textContent = ''; });
+      $$('input', form).forEach((input) => input.removeAttribute('aria-invalid'));
+    }
+
+    function setFieldError(input, message) {
+      const field = input.closest('.field');
+      field.classList.add('error');
+      input.setAttribute('aria-invalid', 'true');
+      $('.field-error', field).textContent = message;
+    }
+
+    function openCheckout() {
+      const lines = currentLines();
+      if (!lines.length) { toast('Корзина пуста'); return; }
+      lastFocus = document.activeElement;
+      lastTotal = lines.reduce((sum, { product, qty }) => sum + product.price * qty, 0);
+      $('[data-checkout-summary]').innerHTML = lines.map(({ product, qty }) => `
+        <div class="checkout-line"><span>${product.name} × ${qty}</span><strong>${formatPrice(product.price * qty)}</strong></div>`).join('') + `
+        <div class="checkout-line checkout-line-total"><span>Итого</span><strong>${formatPrice(lastTotal)}</strong></div>`;
+      form.reset();
+      clearCheckoutErrors();
+      formView.hidden = false;
+      successView.hidden = true;
+      modal.hidden = false;
+      document.body.classList.add('checkout-open');
+      $('#co-name', form)?.focus();
+    }
+
+    function closeCheckout() {
+      modal.hidden = true;
+      document.body.classList.remove('checkout-open');
+      formView.hidden = false;
+      successView.hidden = true;
+      form.reset();
+      clearCheckoutErrors();
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    if (modal && form) {
+      $('[data-checkout]')?.addEventListener('click', openCheckout);
+      $$('[data-checkout-close]', modal).forEach((el) => el.addEventListener('click', closeCheckout));
+
+      modal.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { event.preventDefault(); closeCheckout(); return; }
+        if (event.key !== 'Tab') return;
+        const focusables = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])', modal)
+          .filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        clearCheckoutErrors();
+        const name = $('#co-name', form).value.trim();
+        const phone = $('#co-phone', form).value.trim();
+        const address = $('#co-address', form).value.trim();
+        let valid = true;
+
+        if (name.length < 2) {
+          valid = false;
+          setFieldError($('#co-name', form), 'Введите имя и фамилию');
+        }
+        if (phone.replace(/\D/g, '').length < 10) {
+          valid = false;
+          setFieldError($('#co-phone', form), 'Введите телефон, минимум 10 цифр');
+        }
+        if (address.length < 5) {
+          valid = false;
+          setFieldError($('#co-address', form), 'Введите город и адрес доставки');
+        }
+        if (!valid) {
+          $('.field.error input', form)?.focus();
+          return;
+        }
+
+        const orderId = 'RN-' + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
+        const order = {
+          id: orderId,
+          total: lastTotal,
+          items: readCart(),
+          customer: { name, phone, address, pay: form.querySelector('input[name="pay"]:checked')?.value || 'card' },
+          createdAt: new Date().toISOString()
+        };
+        try { localStorage.setItem('renft-last-order', JSON.stringify(order)); } catch { /* storage unavailable */ }
+
+        $('[data-order-id]', successView).textContent = orderId;
+        $('[data-order-total]', successView).textContent = formatPrice(lastTotal);
+        formView.hidden = true;
+        successView.hidden = false;
+        writeCart([]);
+        render();
+        successView.querySelector('a')?.focus();
+      });
+    }
+
     render();
   }
 
