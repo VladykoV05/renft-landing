@@ -2,6 +2,19 @@
 
 Учебный проект по макету Renft / Adidas Sneakers 2.
 
+## Демо
+
+- Сайт: https://vladykov05.github.io/renft-landing/
+- Репозиторий: https://github.com/VladykoV05/renft-landing
+
+## Figma
+
+- Файл: https://www.figma.com/design/NpruMZsRvWpoggZKoa93rk/Adidas-Sneakers-2
+- PC-прототип: экран `Renft · Главная · Desktop · Light` (`node-id=2124-6016`)
+- Mobile-прототип: экран `Renft · Главная · Mobile · Light` (`node-id=2125-6088`)
+
+Переходы в прототипах настроены из шапки, мобильного меню, футера, карточек и кнопок.
+
 ## Страницы
 
 - `index.html` — главная (лендинг из 5 блоков)
@@ -37,6 +50,12 @@ python3 -m http.server 8000
 
 Открыть `http://127.0.0.1:8000/`.
 
-## Хостинг
+## Деплой
 
-Сайт подготовлен для GitHub Pages: все ссылки и ассеты относительные, сборка не нужна.
+GitHub Pages из ветки `main`, корень репозитория:
+
+```bash
+git add .
+git commit -m "update"
+git push
+```
