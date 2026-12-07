@@ -133,6 +133,38 @@
     });
   }
 
+  /* ---------- Marquee ---------- */
+  function initMarquee() {
+    const track = $('[data-marquee-track]');
+    if (!track || !track.children.length) return;
+    const original = track.children[0];
+
+    const measure = () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const unit = original.getBoundingClientRect().width + gap;
+      if (!unit) return;
+      let guard = 0;
+      while (track.scrollWidth - unit < window.innerWidth + 2 && guard < 20) {
+        const copy = original.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+        guard += 1;
+      }
+      track.style.setProperty('--marquee-shift', `-${unit.toFixed(2)}px`);
+      track.style.setProperty('--marquee-duration', `${Math.max(18, unit / 30).toFixed(2)}s`);
+    };
+
+    measure();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measure).catch(() => {});
+    }
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(measure, 150);
+    });
+  }
+
   /* ---------- Home slider ---------- */
   function initSlider() {
     const track = $('[data-slider-track]');
@@ -439,6 +471,7 @@
     ensureSeedCart();
     updateCartCount();
     initSlider();
+    initMarquee();
     initCatalog();
     initCartPage();
     initFaq();
