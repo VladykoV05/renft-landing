@@ -1,0 +1,42 @@
+# RENFT — адаптивный лендинг
+
+Учебный проект по макету Renft / Adidas Sneakers 2.
+
+## Страницы
+
+- `index.html` — главная (лендинг из 5 блоков)
+- `catalog.html` — каталог с фильтрами и сортировкой
+- `blog.html` — блог
+- `login.html` — вход с валидацией
+- `cart.html` — корзина
+
+## Технологии
+
+- HTML5
+- CSS3: Grid, Flexbox, CSS-переменные, media queries
+- Vanilla JavaScript: слайдер, фильтры, корзина, тема, меню, FAQ, валидация
+- Google Fonts: Urbanist
+
+Без сборки и зависимостей — открывается как статический сайт.
+
+## Адаптив
+
+- Desktop: ≥ 1280 px, контент 1200 px, 12 колонок, margins 120 px
+- Tablet: 768–1279 px, контент 688 px, 8 колонок, margins 40 px
+- Mobile: < 768 px, контент 361 px, 4 колонки, margins 16 px
+- Phone landscape: `@media (orientation: landscape) and (max-height: 520px)`
+
+Дополнительно: тёмная тема, мобильное меню, уменьшенная анимация при `prefers-reduced-motion`.
+
+## Локальный запуск
+
+```bash
+cd renft-landing
+python3 -m http.server 8000
+```
+
+Открыть `http://127.0.0.1:8000/`.
+
+## Хостинг
+
+Сайт подготовлен для GitHub Pages: все ссылки и ассеты относительные, сборка не нужна.

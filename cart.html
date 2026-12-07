@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина — RENFT</title>
+  <meta name="description" content="Корзина RENFT: проверьте пары и оформите заказ.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="RENFT — на главную"><span class="logo-mark" aria-hidden="true"></span>RENFT</a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="blog.html">Блог</a>
+        <a href="login.html">Войти</a>
+        <a href="cart.html" aria-current="page">Корзина <span class="cart-count" data-cart-count>0</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Тёмная</span></button>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="blog.html">Блог</a>
+    <a href="login.html">Войти</a>
+    <a href="cart.html">Корзина <span class="cart-count" data-cart-count>0</span></a>
+    <div class="menu-meta">
+      <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span><span class="theme-label">Тёмная</span></button>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="chip">ДОСТАВКА 1–2 ДНЯ</span>
+        <h1 style="margin-top:16px">Корзина</h1>
+      </div>
+    </section>
+
+    <div class="container cart-layout" data-cart-page>
+      <div>
+        <div class="cart-items" data-cart-items></div>
+        <div class="empty-state" data-cart-empty hidden>
+          <h2>Корзина пуста</h2>
+          <p>Добавьте пару из каталога — и мы соберём заказ.</p>
+          <a class="btn btn-primary" href="catalog.html">В каталог</a>
+        </div>
+      </div>
+      <aside class="cart-summary" data-cart-summary>
+        <h2 style="font-size:22px;margin-bottom:18px">Итого</h2>
+        <div class="summary-row"><span>Товары</span><span data-cart-total>0 ₽</span></div>
+        <div class="summary-row"><span>Доставка</span><span>Бесплатно</span></div>
+        <div class="summary-row total"><span>К оплате</span><span data-cart-total>0 ₽</span></div>
+        <button class="btn btn-primary btn-block" type="button" data-checkout style="margin-top:16px">Оформить заказ</button>
+        <a class="btn btn-ghost btn-block" href="catalog.html" style="margin-top:10px">Продолжить покупки</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>RENFT</a><p>Оригинальные пары с 1990 года. Проверка подлинности, честные цены и быстрая доставка.</p></div>
+        <div class="footer-col"><h3>Магазин</h3><a href="catalog.html">Каталог</a><a href="catalog.html">Новинки</a><a href="catalog.html">Акции</a></div>
+        <div class="footer-col"><h3>Помощь</h3><a href="index.html#faq">Доставка</a><a href="index.html#faq">Возврат</a><a href="index.html#faq">FAQ</a></div>
+        <div class="footer-col"><h3>Связаться</h3><a href="login.html">Войти</a><a href="mailto:hello@renft.ru">hello@renft.ru</a><a href="tel:+74950000000">+7 495 000-00-00</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year>2026</span> Renft. Учебный макет</span><span>Москва · доставка по России</span></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
