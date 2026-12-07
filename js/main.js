@@ -6,14 +6,62 @@
   const THEME_KEY = 'renft-theme';
 
   const PRODUCTS = [
-    { id: 'samba', name: 'Samba OG', category: 'Originals', price: 429, image: 'product-samba.png' },
-    { id: 'gazelle', name: 'Gazelle', category: 'Originals', price: 369, image: 'product-gazelle.png' },
-    { id: 'stan-smith', name: 'Stan Smith', category: 'Originals', price: 329, image: 'product-stan.png' },
-    { id: 'superstar', name: 'Superstar', category: 'Originals', price: 379, image: 'product-superstar.png' },
-    { id: 'samba-cream', name: 'Samba OG · Cream', category: 'Originals', price: 529, image: 'product-c1.png' },
-    { id: 'gazelle-grey', name: 'Gazelle · Grey', category: 'Originals', price: 459, image: 'product-c2.png' },
-    { id: 'stan-green', name: 'Stan Smith · Green', category: 'Sport', price: 409, image: 'product-c3.png' },
-    { id: 'superstar-black', name: 'Superstar · Black', category: 'Running', price: 399, image: 'product-c4.png' }
+    {
+      id: 'samba', name: 'Samba OG', category: 'Originals', price: 429,
+      image: 'product-samba.png', largeImage: 'product-samba-lg.png', badge: 'NEW',
+      outOfStock: ['36', '45'],
+      description: 'Футбольная классика 1950-х, которая стала главной парой улиц. Кожаный верх, замшевые вставки и резиновая подошва.',
+      material: 'Кожа, замша, текстильная подкладка, резиновая подошва.'
+    },
+    {
+      id: 'gazelle', name: 'Gazelle', category: 'Originals', price: 369,
+      image: 'product-gazelle.png', largeImage: 'product-gazelle-lg.png', badge: 'SALE',
+      outOfStock: ['36', '44', '45'],
+      description: 'Тренировочная модель 1960-х с мягким замшевым верхом. Городская классика, которая работает с любым образом.',
+      material: 'Замша, текстильная подкладка, резиновая подошва.'
+    },
+    {
+      id: 'stan-smith', name: 'Stan Smith', category: 'Originals', price: 329,
+      image: 'product-stan.png', largeImage: 'product-stan-lg.png', badge: 'LAST PAIR',
+      outOfStock: ['36', '37', '45'],
+      description: 'Минималистичная пара с перфорацией и фирменным язычком. Чистая классика на каждый день.',
+      material: 'Кожа, текстильная подкладка, резиновая подошва.'
+    },
+    {
+      id: 'superstar', name: 'Superstar', category: 'Originals', price: 379,
+      image: 'product-superstar.png', largeImage: 'product-superstar-lg.png', badge: 'NEW',
+      outOfStock: ['45'],
+      description: 'Баскетбольная классика с резиновым мыском. Плотная кожа и узнаваемый силуэт.',
+      material: 'Кожа, текстильная подкладка, резиновая подошва.'
+    },
+    {
+      id: 'samba-cream', name: 'Samba OG · Cream', category: 'Originals', price: 529,
+      image: 'product-c1.png', largeImage: 'product-samba-lg.png', badge: 'NEW',
+      outOfStock: ['36', '44'],
+      description: 'Та же футбольная классика в кремовом исполнении. Кожаный верх, замшевые вставки и резиновая подошва.',
+      material: 'Кожа, замша, текстильная подкладка, резиновая подошва.'
+    },
+    {
+      id: 'gazelle-grey', name: 'Gazelle · Grey', category: 'Originals', price: 459,
+      image: 'product-c2.png', largeImage: 'product-gazelle-lg.png', badge: 'SALE',
+      outOfStock: ['36', '45'],
+      description: 'Замшевая Gazelle в сером цвете. Мягкая посадка и спокойный городской силуэт.',
+      material: 'Замша, текстильная подкладка, резиновая подошва.'
+    },
+    {
+      id: 'stan-green', name: 'Stan Smith · Green', category: 'Sport', price: 409,
+      image: 'product-c3.png', largeImage: 'product-stan-lg.png', badge: 'LAST PAIR',
+      outOfStock: ['36', '37', '45'],
+      description: 'Stan Smith с зелёными акцентами. Минималистичный верх из кожи и прочная подошва.',
+      material: 'Кожа, текстильная подкладка, резиновая подошва.'
+    },
+    {
+      id: 'superstar-black', name: 'Superstar · Black', category: 'Running', price: 399,
+      image: 'product-c4.png', largeImage: 'product-superstar-lg.png', badge: 'NEW',
+      outOfStock: ['44', '45'],
+      description: 'Чёрная версия баскетбольной классики с резиновым мыском и плотной кожей.',
+      material: 'Кожа, текстильная подкладка, резиновая подошва.'
+    }
   ];
 
   const formatPrice = (value) => `${new Intl.NumberFormat('ru-RU').format(value)} Br`;
@@ -64,7 +112,9 @@
     const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     $$('.main-nav a, .mobile-menu a').forEach((link) => {
       const href = (link.getAttribute('href') || '').toLowerCase();
-      if ((file === 'index.html' && (href === 'index.html' || href === './' || href === '/')) || href === file) {
+      const isHome = file === 'index.html' && (href === 'index.html' || href === './' || href === '/');
+      const isProductCatalog = file === 'product.html' && href === 'catalog.html';
+      if (isHome || isProductCatalog || href === file) {
         link.setAttribute('aria-current', 'page');
       }
     });
@@ -74,7 +124,10 @@
   function readCart() {
     try {
       const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-      return Array.isArray(raw) ? raw.filter((item) => item && item.id && item.qty > 0) : [];
+      return Array.isArray(raw)
+        ? raw.filter((item) => item && item.id && item.qty > 0)
+          .map((item) => ({ id: item.id, qty: item.qty, size: String(item.size || '42') }))
+        : [];
     } catch { return []; }
   }
   function writeCart(cart) {
@@ -82,25 +135,27 @@
     updateCartCount();
   }
   function ensureSeedCart() {
-    if (localStorage.getItem(CART_KEY) === null) writeCart([{ id: 'samba', qty: 1 }]);
+    if (localStorage.getItem(CART_KEY) === null) writeCart([{ id: 'samba', qty: 1, size: '42' }]);
   }
-  function addToCart(id, qty = 1) {
+  function addToCart(id, qty = 1, size = '42') {
     const cart = readCart();
-    const item = cart.find((entry) => entry.id === id);
+    const chosenSize = String(size || '42');
+    const item = cart.find((entry) => entry.id === id && entry.size === chosenSize);
     if (item) item.qty += qty;
-    else cart.push({ id, qty });
+    else cart.push({ id, qty, size: chosenSize });
     writeCart(cart);
-    toast('Добавлено в корзину');
+    const product = PRODUCTS.find((entry) => entry.id === id);
+    toast(`${product ? product.name : 'Товар'} · ${chosenSize} — в корзине`);
   }
-  function changeQty(id, delta) {
+  function changeQty(id, delta, size) {
     const cart = readCart();
-    const item = cart.find((entry) => entry.id === id);
+    const item = cart.find((entry) => entry.id === id && entry.size === String(size));
     if (!item) return;
     item.qty += delta;
     writeCart(cart.filter((entry) => entry.qty > 0));
   }
-  function removeFromCart(id) {
-    writeCart(readCart().filter((entry) => entry.id !== id));
+  function removeFromCart(id, size) {
+    writeCart(readCart().filter((entry) => !(entry.id === id && entry.size === String(size))));
   }
   function cartCount() { return readCart().reduce((sum, item) => sum + item.qty, 0); }
   function updateCartCount() {
@@ -112,25 +167,16 @@
   function productCard(product) {
     return `
       <article class="product-card" data-product="${product.id}">
-        <a class="product-media" href="catalog.html" aria-label="${product.name}">
+        <a class="product-media" href="product.html?id=${product.id}" aria-label="${product.name}">
           <img src="assets/images/${product.image}" alt="${product.name}">
         </a>
-        <h3 class="product-name">${product.name}</h3>
+        <h3 class="product-name"><a href="product.html?id=${product.id}">${product.name}</a></h3>
         <p class="product-cat">${product.category}</p>
         <div class="product-price">${formatPrice(product.price)}</div>
         <div class="product-actions">
-          <button class="btn btn-ghost btn-small" type="button" data-add="${product.id}">В корзину</button>
+          <a class="btn btn-ghost btn-small" href="product.html?id=${product.id}">Выбрать размер</a>
         </div>
       </article>`;
-  }
-
-  function bindAddButtons(root = document) {
-    $$('[data-add]', root).forEach((button) => {
-      button.addEventListener('click', (event) => {
-        event.preventDefault();
-        addToCart(button.dataset.add);
-      });
-    });
   }
 
   /* ---------- Marquee ---------- */
@@ -171,7 +217,6 @@
     if (!track) return;
     const products = PRODUCTS.slice(0, 8);
     track.innerHTML = products.map(productCard).join('');
-    bindAddButtons(track);
     const dots = $('[data-slider-dots]');
     const prev = $('[data-slider-prev]');
     const next = $('[data-slider-next]');
@@ -219,7 +264,6 @@
       if (sort === 'price-asc') items.sort((a, b) => a.price - b.price);
       if (sort === 'price-desc') items.sort((a, b) => b.price - a.price);
       grid.innerHTML = items.length ? items.map(productCard).join('') : '<div class="empty-state"><h2>Ничего не найдено</h2><p>Попробуйте другой фильтр.</p></div>';
-      bindAddButtons(grid);
       if (countEl) countEl.textContent = `Найдено: ${items.length}`;
       chips.forEach((chip) => {
         const active = chip.dataset.filter === filter;
@@ -231,6 +275,100 @@
     chips.forEach((chip) => chip.addEventListener('click', () => { filter = chip.dataset.filter; render(); }));
     select?.addEventListener('change', () => { sort = select.value; render(); });
     render();
+  }
+
+  /* ---------- Product page ---------- */
+  function initProductPage() {
+    const root = $('[data-product-page]');
+    if (!root) return;
+
+    const params = new URLSearchParams(location.search);
+    const product = PRODUCTS.find((item) => item.id === params.get('id')) || PRODUCTS[0];
+    const sizes = ['36', '37', '38', '39', '40', '41', '42', '43', '44', '45'];
+    let selectedSize = '';
+    let qty = 1;
+    let resetTimer;
+
+    const setText = (selector, text) => {
+      const el = $(selector, root);
+      if (el) el.textContent = text;
+    };
+
+    setText('[data-product-name]', product.name);
+    setText('[data-product-crumb]', product.name);
+    setText('[data-product-cat]', product.category);
+    setText('[data-product-price]', formatPrice(product.price));
+    setText('[data-product-badge]', product.badge);
+    setText('[data-product-desc]', product.description);
+    setText('[data-product-material]', product.material);
+
+    const image = $('[data-product-image]', root);
+    if (image) {
+      image.src = `assets/images/${product.largeImage}`;
+      image.alt = product.name;
+    }
+    document.title = `${product.name} — RENFT`;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', `${product.name} — оригинальные кроссовки RENFT. Размеры 36–45, доставка по Беларуси.`);
+
+    const sizeGrid = $('[data-size-grid]', root);
+    const hint = $('[data-size-hint]', root);
+    const addButton = $('[data-product-add]', root);
+    const qtyValue = $('[data-product-qty]', root);
+
+    function renderSizes() {
+      if (!sizeGrid) return;
+      sizeGrid.innerHTML = sizes.map((size) => {
+        const disabled = product.outOfStock.includes(size);
+        const selected = size === selectedSize;
+        return `<button class="size-btn${selected ? ' selected' : ''}" type="button" data-size="${size}"${disabled ? ' disabled aria-label="Размер ' + size + ' — нет в наличии"' : ` aria-pressed="${selected}" aria-label="Размер ${size}"`}>${size}</button>`;
+      }).join('');
+    }
+
+    sizeGrid?.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-size]');
+      if (!button || button.disabled) return;
+      selectedSize = button.dataset.size;
+      if (hint) {
+        hint.textContent = `Размер ${selectedSize} · в наличии`;
+        hint.classList.remove('error');
+      }
+      if (addButton) {
+        addButton.disabled = false;
+        addButton.textContent = 'В корзину';
+      }
+      renderSizes();
+    });
+
+    $('[data-qty-minus]', root)?.addEventListener('click', () => {
+      qty = Math.max(1, qty - 1);
+      if (qtyValue) qtyValue.textContent = qty;
+    });
+    $('[data-qty-plus]', root)?.addEventListener('click', () => {
+      qty = Math.min(9, qty + 1);
+      if (qtyValue) qtyValue.textContent = qty;
+    });
+
+    addButton?.addEventListener('click', () => {
+      if (!selectedSize) {
+        if (hint) {
+          hint.textContent = 'Сначала выберите размер';
+          hint.classList.add('error');
+        }
+        return;
+      }
+      addToCart(product.id, qty, selectedSize);
+      addButton.textContent = 'Добавлено ✓';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { addButton.textContent = 'В корзину'; }, 1600);
+    });
+
+    renderSizes();
+
+    const related = $('[data-related]', root);
+    if (related) {
+      related.innerHTML = PRODUCTS.filter((item) => item.id !== product.id).slice(0, 4).map(productCard).join('');
+    }
   }
 
   /* ---------- Cart page ---------- */
@@ -268,13 +406,13 @@
       if (empty) empty.hidden = true;
       if (summary) summary.hidden = false;
       const lines = currentLines();
-      list.innerHTML = lines.map(({ product, qty }) => `
-        <article class="cart-item" data-id="${product.id}">
+      list.innerHTML = lines.map(({ product, qty, size }) => `
+        <article class="cart-item" data-id="${product.id}" data-size="${size}">
           <img src="assets/images/${product.image}" alt="${product.name}">
           <div>
             <h3>${product.name}</h3>
-            <p>${product.category} · ${formatPrice(product.price)}</p>
-            <div class="qty" aria-label="Количество ${product.name}">
+            <p>${product.category} · Размер ${size} · ${formatPrice(product.price)}</p>
+            <div class="qty" aria-label="Количество ${product.name}, размер ${size}">
               <button type="button" data-qty="-1" aria-label="Уменьшить">−</button>
               <span>${qty}</span>
               <button type="button" data-qty="1" aria-label="Увеличить">+</button>
@@ -293,9 +431,10 @@
       const item = event.target.closest('.cart-item');
       if (!item) return;
       const id = item.dataset.id;
+      const size = item.dataset.size;
       const qtyButton = event.target.closest('[data-qty]');
-      if (qtyButton) { changeQty(id, Number(qtyButton.dataset.qty)); render(); }
-      if (event.target.closest('[data-remove]')) { removeFromCart(id); render(); }
+      if (qtyButton) { changeQty(id, Number(qtyButton.dataset.qty), size); render(); }
+      if (event.target.closest('[data-remove]')) { removeFromCart(id, size); render(); }
     });
 
     function clearCheckoutErrors() {
@@ -316,8 +455,8 @@
       if (!lines.length) { toast('Корзина пуста'); return; }
       lastFocus = document.activeElement;
       lastTotal = lines.reduce((sum, { product, qty }) => sum + product.price * qty, 0);
-      $('[data-checkout-summary]').innerHTML = lines.map(({ product, qty }) => `
-        <div class="checkout-line"><span>${product.name} × ${qty}</span><strong>${formatPrice(product.price * qty)}</strong></div>`).join('') + `
+      $('[data-checkout-summary]').innerHTML = lines.map(({ product, qty, size }) => `
+        <div class="checkout-line"><span>${product.name} · ${size} × ${qty}</span><strong>${formatPrice(product.price * qty)}</strong></div>`).join('') + `
         <div class="checkout-line checkout-line-total"><span>Итого</span><strong>${formatPrice(lastTotal)}</strong></div>`;
       form.reset();
       clearCheckoutErrors();
@@ -473,6 +612,7 @@
     initSlider();
     initMarquee();
     initCatalog();
+    initProductPage();
     initCartPage();
     initFaq();
     initLogin();
