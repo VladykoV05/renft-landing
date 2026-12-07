@@ -225,6 +225,7 @@
 
     function render() {
       const cart = readCart();
+      root.classList.toggle('is-empty', cart.length === 0);
       updateCartCount();
       if (!cart.length) {
         if (list) list.innerHTML = '';
