@@ -168,9 +168,7 @@ h1 {
   line-height: 0.98; letter-spacing: -0.05em; font-weight: 800;
 }
 .hero-copy p { max-width: 520px; color: var(--muted); font-size: clamp(15px, 1.5vw, 17px); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 20px; }
-.trust-line { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px 16px; }
-.trust-line span + span::before { content: "·"; margin-right: 16px; color: var(--border); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
 .hero-media { position: relative; }
 .hero-media img { width: 100%; aspect-ratio: 7 / 6; object-fit: cover; border-radius: 26px; }
 .hero-price {
