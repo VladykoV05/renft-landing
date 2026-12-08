@@ -106,6 +106,9 @@ button { cursor: pointer; }
   border-radius: 999px; font-weight: 600; font-size: 13px;
 }
 .icon-btn:hover, .cart-btn:hover, .theme-btn:hover { border-color: var(--ink); }
+.cart-btn { gap: 6px; padding: 0 10px; }
+.cart-btn svg { width: 20px; height: 20px; }
+.cart-btn[aria-current="page"] { border-color: var(--ink); }
 .theme-btn .theme-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--lime); border: 1px solid var(--ink); }
 .cart-count {
   min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
@@ -587,6 +590,9 @@ body.checkout-open { overflow: hidden; }
 .mobile-menu .theme-label { display: inline; }
 
 @media (max-width: 360px) {
+  .header-inner { gap: 12px; }
+  .header-actions { gap: 6px; }
+  .cart-btn { padding: 0 8px; }
   .usp-grid { grid-template-columns: 1fr; }
   .catalog-grid { grid-template-columns: 1fr; }
   .product-related .catalog-grid { grid-template-columns: 1fr; }

@@ -118,6 +118,8 @@
         link.setAttribute('aria-current', 'page');
       }
     });
+    const cartLink = $('[data-cart-link]');
+    if (cartLink && file === 'cart.html') cartLink.setAttribute('aria-current', 'page');
   }
 
   /* ---------- Cart storage ---------- */
@@ -161,6 +163,8 @@
   function updateCartCount() {
     const count = cartCount();
     $$('[data-cart-count]').forEach((el) => { el.textContent = count; });
+    const link = $('[data-cart-link]');
+    if (link) link.setAttribute('aria-label', `Корзина, товаров: ${count}`);
   }
 
   /* ---------- Product card ---------- */
@@ -481,6 +485,41 @@
       $('[data-checkout]')?.addEventListener('click', openCheckout);
       $$('[data-checkout-close]', modal).forEach((el) => el.addEventListener('click', closeCheckout));
 
+      function formatPhone(value) {
+        let digits = String(value).replace(/\D/g, '');
+        if (!digits) return value.includes('+') ? '+' : '';
+        if (digits === '8') return '8';
+        if (digits.startsWith('37580')) digits = '375' + digits.slice(5);
+        else if (digits.startsWith('80')) digits = '375' + digits.slice(2);
+        else if (!digits.startsWith('375')) {
+          if (digits.length < 3 && '375'.startsWith(digits)) return '+' + digits;
+          digits = '375' + digits;
+        }
+        digits = digits.slice(0, 12);
+        const rest = digits.slice(3);
+        let out = '+375';
+        if (rest.length) out += ' (' + rest.slice(0, 2);
+        if (rest.length >= 2) out += ')';
+        if (rest.length > 2) out += ' ' + rest.slice(2, 5);
+        if (rest.length > 5) out += '-' + rest.slice(5, 7);
+        if (rest.length > 7) out += '-' + rest.slice(7, 9);
+        return out;
+      }
+
+      const phoneInput = $('#co-phone', form);
+      phoneInput?.addEventListener('input', () => {
+        phoneInput.value = formatPhone(phoneInput.value);
+      });
+
+      form.addEventListener('input', (event) => {
+        const field = event.target.closest('.field');
+        if (!field) return;
+        field.classList.remove('error');
+        event.target.removeAttribute('aria-invalid');
+        const error = $('.field-error', field);
+        if (error) error.textContent = '';
+      });
+
       modal.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') { event.preventDefault(); closeCheckout(); return; }
         if (event.key !== 'Tab') return;
@@ -497,21 +536,24 @@
         event.preventDefault();
         clearCheckoutErrors();
         const name = $('#co-name', form).value.trim();
-        const phone = $('#co-phone', form).value.trim();
+        const phoneInput = $('#co-phone', form);
+        const phone = phoneInput.value.trim();
         const address = $('#co-address', form).value.trim();
+        const digits = phone.replace(/\D/g, '');
+        const nameWords = name.split(/\s+/).filter(Boolean);
         let valid = true;
 
-        if (name.length < 2) {
+        if (nameWords.length < 2 || !/^[A-Za-zА-Яа-яЁёІіЎў\s-]+$/.test(name)) {
           valid = false;
           setFieldError($('#co-name', form), 'Введите имя и фамилию');
         }
-        if (phone.replace(/\D/g, '').length < 10) {
+        if (!(digits.length === 12 && digits.startsWith('375') && ['25', '29', '33', '44'].includes(digits.slice(3, 5)))) {
           valid = false;
-          setFieldError($('#co-phone', form), 'Введите телефон, минимум 10 цифр');
+          setFieldError(phoneInput, 'Введите номер в формате +375 (29) 123-45-67');
         }
-        if (address.length < 5) {
+        if (address.length < 8 || !/\d/.test(address)) {
           valid = false;
-          setFieldError($('#co-address', form), 'Введите город и адрес доставки');
+          setFieldError($('#co-address', form), 'Укажите город, улицу и номер дома');
         }
         if (!valid) {
           $('.field.error input', form)?.focus();
@@ -562,22 +604,41 @@
     const email = $('#email', form);
     const password = $('#password', form);
     const success = $('[data-login-success]', form);
+
+    const setError = (input, message) => {
+      const field = input.closest('.field');
+      field.classList.add('error');
+      input.setAttribute('aria-invalid', 'true');
+      $('.field-error', field).textContent = message;
+    };
+
+    form.addEventListener('input', (event) => {
+      const field = event.target.closest('.field');
+      if (!field) return;
+      field.classList.remove('error');
+      event.target.removeAttribute('aria-invalid');
+      const error = $('.field-error', field);
+      if (error) error.textContent = '';
+    });
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       let valid = true;
       $$('.field', form).forEach((field) => field.classList.remove('error'));
       $$('.field-error', form).forEach((el) => { el.textContent = ''; });
+      $$('input', form).forEach((input) => input.removeAttribute('aria-invalid'));
       if (!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
         valid = false;
-        email.closest('.field').classList.add('error');
-        $('.field-error', email.closest('.field')).textContent = 'Введите корректный email';
+        setError(email, 'Введите корректный email');
       }
       if (!password.value || password.value.length < 6) {
         valid = false;
-        password.closest('.field').classList.add('error');
-        $('.field-error', password.closest('.field')).textContent = 'Минимум 6 символов';
+        setError(password, 'Минимум 6 символов');
       }
-      if (!valid) return;
+      if (!valid) {
+        $('.field.error input', form)?.focus();
+        return;
+      }
       success?.classList.add('show');
       form.reset();
     });
